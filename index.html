@@ -1,249 +1,763 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" id="htmlTag">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SWEET | Global Brand Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --sweet-pink: #ffafbd;
-            --sweet-orange: #ffc3a0;
-            --glass: rgba(255, 255, 255, 0.85);
-            --dark: #1a1a1a;
-            --shadow: 0 20px 50px rgba(0,0,0,0.1);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حكايات الأماسة الهادئة — قصص وحكايات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: linear-gradient(160deg, #faf7ff 0%, #f1e9ff 52%, #ffffff 100%);
+      --bg-solid: #f6f1ff;
+      --surface: #ffffff;
+      --surface-soft: #f3ecff;
+      --text: #231934;
+      --muted: #675882;
+      --accent: #6d28d9;
+      --accent-hover: #5b21b6;
+      --accent-soft: #ede4ff;
+      --border: #e3d5fa;
+      --shadow: 0 12px 32px rgba(109, 40, 217, 0.08);
+      --radius: 18px;
+    }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-            color: var(--dark);
-        }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+    }
 
-        /* نافذة التحكم العلوية */
-        header {
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.3);
-            position: sticky; top: 0; z-index: 1000;
-        }
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
 
-        .logo {
-            font-size: 1.6rem; font-weight: 800;
-            background: linear-gradient(to right, #ee9ca7, #ffdde1);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-        select#langPicker {
-            padding: 8px 15px; border-radius: 50px; border: 1px solid #ddd;
-            background: white; cursor: pointer; font-size: 0.9rem;
-        }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
 
-        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+    .brand h1 {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
 
-        /* منطقة الإضافة */
-        .add-section {
-            background: var(--glass);
-            padding: 30px; border-radius: 30px;
-            box-shadow: var(--shadow); margin-bottom: 40px;
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px; align-items: end;
-        }
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
 
-        input, .file-input-wrapper {
-            width: 100%; padding: 15px; border-radius: 15px;
-            border: 1px solid rgba(0,0,0,0.05); background: white; outline: none;
-        }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .file-input-wrapper { position: relative; overflow: hidden; cursor: pointer; text-align: center; }
-        .file-input-wrapper input { position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
 
-        .btn-publish {
-            background: var(--dark); color: white; padding: 15px;
-            border-radius: 15px; border: none; font-weight: 700; cursor: pointer;
-            transition: 0.3s;
-        }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        .btn-publish:hover { transform: scale(1.02); background: #000; }
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #cbb5f5;
+    }
 
-        /* شبكة المنتجات */
-        .grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
-        }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.22);
+    }
 
-        .product-card {
-            background: white; border-radius: 25px; overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.02); transition: 0.3s;
-            position: relative;
-        }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+    }
 
-        .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); }
+    .btn-danger {
+      background: #fff5f7;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
 
-        .prod-img { width: 100%; height: 250px; object-fit: cover; background: #eee; }
+    .btn-danger:hover {
+      background: #ffe4e6;
+    }
 
-        .prod-info { padding: 20px; }
-        .prod-info h3 { margin-bottom: 10px; font-size: 1.2rem; }
-        
-        .badge-stock {
-            padding: 5px 12px; background: #f0f0f0; border-radius: 50px;
-            font-size: 0.8rem; font-weight: 600;
-        }
+    .badge-owner {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #d5c1fb;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
 
-        .price-text { font-size: 1.3rem; font-weight: 800; color: #ff8a80; }
+    /* Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
 
-        .delete-btn {
-            position: absolute; top: 15px; right: 15px;
-            background: rgba(255,255,255,0.8); border: none; width: 35px; height: 35px;
-            border-radius: 50%; color: red; cursor: pointer; font-weight: bold;
-        }
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
 
-        /* نظام التنبيه */
-        #autoSaveToast {
-            position: fixed; bottom: 30px; right: 30px;
-            background: var(--dark); color: white; padding: 12px 25px;
-            border-radius: 50px; font-size: 0.8rem; display: none; z-index: 2000;
-        }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.95rem;
+      color: var(--text);
+    }
 
-        [dir="ltr"] .price-text::before { content: '$ '; }
-        [dir="rtl"] .price-text::after { content: ' $'; }
-    </style>
+    .search-box:focus, .filter-select:focus, .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+    }
+
+    .filter-select {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.95rem;
+      color: var(--text);
+      min-width: 170px;
+    }
+
+    /* Author Studio Panel (Hidden unless authenticated) */
+    .author-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .author-panel.active {
+      display: block;
+    }
+
+    .author-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .author-panel-header h2 {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-solid);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .field textarea {
+      min-height: 180px;
+      resize: vertical;
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      line-height: 1.9;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Stories Grid */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .story-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfaff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-3px);
+      border-color: #c4a6f7;
+    }
+
+    .story-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .story-tag {
+      background: var(--surface-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .story-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .story-excerpt {
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .owner-controls {
+      display: none;
+      gap: 6px;
+    }
+
+    body.is-owner .owner-controls {
+      display: flex;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 25, 52, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: linear-gradient(180deg, #ffffff 0%, #faf6ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(35, 25, 52, 0.24);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--accent);
+    }
+
+    .modal-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-body {
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      line-height: 2.05;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">SWEET.</div>
-        <select id="langPicker" onchange="updateLanguage()">
-            <option value="ar">العربية</option>
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-            <option value="es">Español</option>
-            <option value="tr">Türkçe</option>
-            <option value="zh">中文</option>
-        </select>
-    </header>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>حكايات الأماسة الهادئة</h1>
+        <span>منصة خاصة بقلمي — للقراءة فقط</span>
+      </div>
 
-    <div class="container">
-        <div class="add-section">
-            <input type="text" id="pName" data-i18n="placeholder-name">
-            <input type="number" id="pPrice" data-i18n="placeholder-price">
-            <input type="number" id="pStock" data-i18n="placeholder-stock">
-            <div class="file-input-wrapper">
-                <span id="uploadLabel" data-i18n="upload">رفع صورة</span>
-                <input type="file" id="pImage" accept="image/*">
-            </div>
-            <button class="btn-publish" onclick="publishProduct()" data-i18n="btn-publish">نشر المنتج</button>
+      <div class="header-actions" id="headerActions">
+        <!-- يتم تعبئتها ديناميكياً حسب حالة الكاتب -->
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- لوحة نشر وتعديل القصص: تظهر لك وحدك بعد تسجيل الدخول -->
+    <section class="author-panel" id="authorPanel">
+      <div class="author-panel-header">
+        <h2 id="formHeading">نشر حكاية جديدة</h2>
+        <span class="badge-owner">وضع الكاتب مفعل</span>
+      </div>
+
+      <form id="storyForm">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="storyTitle">عنوان الحكاية</label>
+            <input type="text" id="storyTitle" placeholder="مثال: رسالة من المدينة القديمة" required />
+          </div>
+          <div class="field">
+            <label for="storyCategory">التصنيف</label>
+            <select id="storyCategory">
+              <option value="حكاية">حكاية</option>
+              <option value="قصة قصيرة">قصة قصيرة</option>
+              <option value="خيال">خيال</option>
+              <option value="واقعية">واقعية</option>
+              <option value="تراث">تراث</option>
+            </select>
+          </div>
         </div>
 
-        <div class="grid" id="productGrid"></div>
+        <div class="field">
+          <label for="storyContent">نص القصة أو الحكاية</label>
+          <textarea id="storyContent" placeholder="اكتب حكايتك هنا..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">نشر الحكاية</button>
+          <button type="button" class="btn" id="cancelEditBtn" style="display:none;">إلغاء التعديل</button>
+          <button type="button" class="btn" id="exportBtn">تصدير نسخة احتياطية (JSON)</button>
+          <button type="button" class="btn" id="resetDefaultBtn">استعادة القصص الافتراضية</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- شريط البحث والتصفية للزوار والقراء -->
+    <div class="controls">
+      <input type="search" id="searchInput" class="search-box" placeholder="ابحث في عناوين الحكايات أو نصوصها..." />
+      <select id="categoryFilter" class="filter-select">
+        <option value="ALL">جميع التصنيفات</option>
+        <option value="حكاية">حكاية</option>
+        <option value="قصة قصيرة">قصة قصيرة</option>
+        <option value="خيال">خيال</option>
+        <option value="واقعية">واقعية</option>
+        <option value="تراث">تراث</option>
+      </select>
     </div>
 
-    <div id="autoSaveToast" data-i18n="autosave">تم الحفظ تلقائياً ✅</div>
+    <!-- عرض القصص -->
+    <section class="stories-grid" id="storiesGrid"></section>
+  </main>
 
-    <script>
-        // مصفوفة اللغات
-        const langLib = {
-            ar: { "placeholder-name": "اسم المنتج", "placeholder-price": "السعر", "placeholder-stock": "الكمية", "upload": "رفع صورة", "btn-publish": "نشر المنتج", "autosave": "تم الحفظ تلقائياً ✅", "stock-label": "المخزون", dir: "rtl" },
-            en: { "placeholder-name": "Product Name", "placeholder-price": "Price", "placeholder-stock": "Stock", "upload": "Upload Image", "btn-publish": "Publish", "autosave": "Autosaved ✅", "stock-label": "Stock", dir: "ltr" },
-            fr: { "placeholder-name": "Nom du produit", "placeholder-price": "Prix", "placeholder-stock": "Stock", "upload": "Image", "btn-publish": "Publier", "autosave": "Enregistré ✅", "stock-label": "Stock", dir: "ltr" },
-            es: { "placeholder-name": "Nombre", "placeholder-price": "Precio", "placeholder-stock": "Existencias", "upload": "Subir imagen", "btn-publish": "Publicar", "autosave": "Guardado ✅", "stock-label": "Stock", dir: "ltr" },
-            tr: { "placeholder-name": "Ürün Adı", "placeholder-price": "Fiyat", "placeholder-stock": "Stok", "upload": "Resim Yükle", "btn-publish": "Yayınla", "autosave": "Kaydedildi ✅", "stock-label": "Stok", dir: "ltr" },
-            zh: { "placeholder-name": "产品名称", "placeholder-price": "价格", "placeholder-stock": "库存", "upload": "上传图片", "btn-publish": "发布", "autosave": "自动保存 ✅", "stock-label": "库存", dir: "ltr" }
-        };
+  <!-- نافذة قراءة القصة كاملة -->
+  <div class="modal-backdrop" id="readerModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button class="btn" id="closeModalBtn">إغلاق</button>
+      </div>
+      <div class="modal-sub" id="modalSub"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
 
-        let products = JSON.parse(localStorage.getItem('sweet_global_db')) || [];
-        let currentImgBase64 = "";
+  <footer>
+    حكايات الأماسة الهادئة — جميع القصص والحكايات منشورة حصراً بواسطة صاحب الموقع.
+  </footer>
 
-        // معالجة الصورة
-        document.getElementById('pImage').addEventListener('change', function(e) {
-            const reader = new FileReader();
-            reader.onload = () => {
-                currentImgBase64 = reader.result;
-                document.getElementById('uploadLabel').innerText = "✅ OK";
-            };
-            reader.readAsDataURL(e.target.files[0]);
+  <script>
+    const AUTHOR_PASSCODE = "nada2001";
+    const STORAGE_KEY = "quiet_diamond_stories_v1";
+    const AUTH_KEY = "quiet_diamond_owner_auth_v1";
+
+    const DEFAULT_STORIES = [
+      {
+        id: "story-1",
+        title: "ساعة الرمل في آخر الزقاق",
+        category: "حكاية",
+        date: "2026-12-01",
+        content:
+          "في نهاية زقاقٍ لا يزوره المارة إلا حين يضيق بهم الطريق، كان هناك دكان صغير يبيع الوقت في قوارير زجاجية دقيقة.\n\nلم يكن الزمن فيه يُقاس بالثواني، بل بوقع الخطوات على البلاط القديم. كلما أبطأ الإنسان في قراءة كتاب أو تأمل غيمة، امتلأت قارورته بحباتٍ أدفأ وأطول عمراً."
+      },
+      {
+        id: "story-2",
+        title: "رسالة لم تصل في موعدها",
+        category: "قصة قصيرة",
+        date: "2026-12-05",
+        content:
+          "بقيت الظرف الأبيض على طاولة الخشب عشر سنوات كاملة، لا لأن العنوان كان ناقصاً، بل لأن كاتبها كان يظن أن الكلمات تحتاج إلى نضج إضافي كي لا تجرح من يقرأها.\n\nوحين فُتح الظرف أخيراً، لم تكن فيه سوى جملة واحدة: «بعض الأشياء لا تفقد معناها مهما تأخر وصولها»."
+      }
+    ];
+
+    let stories = loadStories();
+    let isOwner = sessionStorage.getItem(AUTH_KEY) === "true";
+
+    const headerActions = document.getElementById("headerActions");
+    const authorPanel = document.getElementById("authorPanel");
+    const storyForm = document.getElementById("storyForm");
+    const storiesGrid = document.getElementById("storiesGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const readerModal = document.getElementById("readerModal");
+
+    function loadStories() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STORIES));
+          return [...DEFAULT_STORIES];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_STORIES];
+      } catch {
+        return [...DEFAULT_STORIES];
+      }
+    }
+
+    function saveStories() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stories));
+    }
+
+    function syncAuthUI() {
+      document.body.classList.toggle("is-owner", isOwner);
+      authorPanel.classList.toggle("active", isOwner);
+
+      if (isOwner) {
+        headerActions.innerHTML = `
+          <span class="badge-owner">أنت الكاتب</span>
+          <button class="btn" id="logoutBtn">خروج من وضع الكاتب</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          isOwner = false;
+          sessionStorage.removeItem(AUTH_KEY);
+          resetForm();
+          syncAuthUI();
+          renderStories();
         });
+      } else {
+        headerActions.innerHTML = `
+          <button class="btn" id="ownerLoginBtn">دخول الكاتب</button>
+        `;
+        document.getElementById("ownerLoginBtn").addEventListener("click", () => {
+          const pass = prompt("أدخل رمز الكاتب للوصول إلى لوحة النشر:");
+          if (pass === null) return;
+          if (pass === AUTHOR_PASSCODE) {
+            isOwner = true;
+            sessionStorage.setItem(AUTH_KEY, "true");
+            syncAuthUI();
+            renderStories();
+          } else {
+            alert("رمز الدخول غير صحيح.");
+          }
+        });
+      }
+    }
 
-        function updateLanguage() {
-            const lang = document.getElementById('langPicker').value;
-            const t = langLib[lang];
-            
-            document.getElementById('htmlTag').dir = t.dir;
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if(el.tagName === 'INPUT') el.placeholder = t[key];
-                else el.innerText = t[key];
-            });
-            render();
-        }
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
 
-        function publishProduct() {
-            const name = document.getElementById('pName').value;
-            const price = document.getElementById('pPrice').value;
-            const stock = document.getElementById('pStock').value;
+    function renderStories() {
+      const query = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
 
-            if(name && price && stock) {
-                products.push({ id: Date.now(), name, price, stock, img: currentImgBase64 });
-                sync();
-                clear();
-            }
-        }
+      const filtered = stories.filter((s) => {
+        const matchesCat = cat === "ALL" || s.category === cat;
+        const matchesQuery =
+          !query ||
+          s.title.toLowerCase().includes(query) ||
+          s.content.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
 
-        function sync() {
-            localStorage.setItem('sweet_global_db', JSON.stringify(products));
-            render();
-            showToast();
-        }
+      if (filtered.length === 0) {
+        storiesGrid.innerHTML = `
+          <div class="empty-state">
+            لا توجد قصص أو حكايات مطابقة لبحثك حالياً.
+          </div>
+        `;
+        return;
+      }
 
-        function render() {
-            const grid = document.getElementById('productGrid');
-            grid.innerHTML = '';
-            const lang = document.getElementById('langPicker').value;
-            const stockText = langLib[lang]["stock-label"];
+      storiesGrid.innerHTML = filtered
+        .map(
+          (story) => `
+          <article class="story-card">
+            <div>
+              <div class="story-meta">
+                <span class="story-tag">${escapeHTML(story.category)}</span>
+                <span>${escapeHTML(story.date)}</span>
+              </div>
+              <h3 class="story-title">${escapeHTML(story.title)}</h3>
+              <p class="story-excerpt">${escapeHTML(story.content)}</p>
+            </div>
 
-            products.forEach(p => {
-                grid.innerHTML += `
-                    <div class="product-card">
-                        <button class="delete-btn" onclick="remove(${p.id})">✕</button>
-                        <img src="${p.img || 'https://via.placeholder.com/300'}" class="prod-img">
-                        <div class="prod-info">
-                            <div class="price-text">${p.price}</div>
-                            <h3>${p.name}</h3>
-                            <span class="badge-stock">📦 ${stockText}: ${p.stock}</span>
-                        </div>
-                    </div>
-                `;
-            });
-        }
+            <div class="card-footer">
+              <button class="btn btn-primary" onclick="openStory('${story.id}')">اقرأ الحكاية</button>
+              <div class="owner-controls">
+                <button class="btn" onclick="startEdit('${story.id}')">تعديل</button>
+                <button class="btn btn-danger" onclick="deleteStory('${story.id}')">حذف</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
 
-        function remove(id) {
-            products = products.filter(x => x.id !== id);
-            sync();
-        }
+    window.openStory = function (id) {
+      const story = stories.find((s) => s.id === id);
+      if (!story) return;
+      document.getElementById("modalTitle").textContent = story.title;
+      document.getElementById("modalSub").textContent = `${story.category} • تاريخ النشر: ${story.date}`;
+      document.getElementById("modalBody").textContent = story.content;
+      readerModal.classList.add("open");
+      readerModal.setAttribute("aria-hidden", "false");
+    };
 
-        function showToast() {
-            const toast = document.getElementById('autoSaveToast');
-            toast.style.display = 'block';
-            setTimeout(() => toast.style.display = 'none', 2000);
-        }
+    function closeModal() {
+      readerModal.classList.remove("open");
+      readerModal.setAttribute("aria-hidden", "true");
+    }
 
-        function clear() {
-            document.getElementById('pName').value = '';
-            document.getElementById('pPrice').value = '';
-            document.getElementById('pStock').value = '';
-            document.getElementById('uploadLabel').innerText = langLib[document.getElementById('langPicker').value].upload;
-            currentImgBase64 = '';
-        }
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    readerModal.addEventListener("click", (e) => {
+      if (e.target === readerModal) closeModal();
+    });
 
-        // تشغيل أولي
-        updateLanguage();
-    </script>
+    function resetForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("storyTitle").value = "";
+      document.getElementById("storyCategory").value = "حكاية";
+      document.getElementById("storyContent").value = "";
+      document.getElementById("formHeading").textContent = "نشر حكاية جديدة";
+      document.getElementById("submitBtn").textContent = "نشر الحكاية";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    window.startEdit = function (id) {
+      if (!isOwner) return;
+      const story = stories.find((s) => s.id === id);
+      if (!story) return;
+
+      document.getElementById("editId").value = story.id;
+      document.getElementById("storyTitle").value = story.title;
+      document.getElementById("storyCategory").value = story.category;
+      document.getElementById("storyContent").value = story.content;
+      document.getElementById("formHeading").textContent = "تعديل الحكاية";
+      document.getElementById("submitBtn").textContent = "حفظ التعديلات";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      authorPanel.scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.deleteStory = function (id) {
+      if (!isOwner) return;
+      if (!confirm("هل أنت متأكد من حذف هذه الحكاية؟")) return;
+      stories = stories.filter((s) => s.id !== id);
+      saveStories();
+      renderStories();
+    };
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+    storyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!isOwner) {
+        alert("النشر متاح لصاحب الموقع فقط.");
+        return;
+      }
+
+      const editId = document.getElementById("editId").value;
+      const title = document.getElementById("storyTitle").value.trim();
+      const category = document.getElementById("storyCategory").value;
+      const content = document.getElementById("storyContent").value.trim();
+
+      if (!title || !content) return;
+
+      if (editId) {
+        stories = stories.map((s) =>
+          s.id === editId ? { ...s, title, category, content } : s
+        );
+      } else {
+        const newStory = {
+          id: "story-" + Date.now(),
+          title,
+          category,
+          date: new Date().toISOString().slice(0, 10),
+          content
+        };
+        stories.unshift(newStory);
+      }
+
+      saveStories();
+      resetForm();
+      renderStories();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (!isOwner) return;
+      const blob = new Blob([JSON.stringify(stories, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "quiet-diamond-stories-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      if (!isOwner) return;
+      if (!confirm("سيتم استبدال القصص الحالية بالقصص الافتراضية. هل تتابع؟")) return;
+      stories = [...DEFAULT_STORIES];
+      saveStories();
+      resetForm();
+      renderStories();
+    });
+
+    searchInput.addEventListener("input", renderStories);
+    categoryFilter.addEventListener("change", renderStories);
+
+    syncAuthUI();
+    renderStories();
+  </script>
 </body>
 </html>
